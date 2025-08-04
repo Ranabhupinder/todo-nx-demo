@@ -1,0 +1,29 @@
+<div class="container">
+  <h2>{{ isEditMode() ? 'Edit Todo' : 'Add Todo' }}</h2>
+
+  <form [formGroup]="todoForm" (ngSubmit)="onSubmit()">
+   <div>
+  <label for="title">Title:</label>
+  <input id="title" type="text" formControlName="title" />
+
+  <div *ngIf="todoForm.get('title')?.touched && todoForm.get('title')?.invalid" class="error-message">
+    <div class="error-message" *ngIf="todoForm.get('title')?.errors?.['required']">
+      Title is required.
+    </div>
+    <div class="error-message" *ngIf="todoForm.get('title')?.errors?.['forbiddenWord']">
+      {{ todoForm.get('title')?.errors?.['forbiddenWord'] }}
+    </div>
+  </div>
+</div>
+
+    <div>
+      <label for="description">Description:</label>
+      <textarea id="description" formControlName="description"></textarea>
+      <div *ngIf="todoForm.get('description')?.invalid && todoForm.get('description')?.touched" class="error-message">
+        Description is required.
+      </div>
+    </div>
+
+    <button type="submit">{{ isEditMode() ? 'Update' : 'Add' }} Todo</button>
+  </form>
+</div>

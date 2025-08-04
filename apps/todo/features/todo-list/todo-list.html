@@ -1,0 +1,20 @@
+<ul class="todo-list">
+  <li *ngFor="let todo of todos()" class="todo-item">
+    <input
+      type="checkbox"
+      [checked]="todo.completed"
+      (change)="toggle(todo.id)"
+    />
+    <div>
+      <span [class.completed]="todo.completed">
+        <strong>{{ todo.title }}</strong>
+      </span>
+      <p class="description">{{ todo.description }}</p>
+    </div>
+
+    <div class="actions">
+      <button (click)="edit(todo.id)" class="edit-btn">✏️ Edit</button>
+      <button (click)="delete(todo.id)" class="delete-btn">❌ Delete</button>
+    </div>
+  </li>
+</ul>
